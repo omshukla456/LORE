@@ -32,10 +32,13 @@ export const AuthPage: React.FC = () => {
     setError('');
     setNotice('');
     setLoading(true);
-    const { error: oauthErr } = await signInWithGoogle();
-    setLoading(false);
-    if (oauthErr) {
-      setError(oauthErr.message);
+    try {
+      const { error: oauthErr } = await signInWithGoogle();
+      if (oauthErr) setError(oauthErr.message);
+    } catch {
+      setError('Could not start Google sign-in. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -286,7 +289,7 @@ export const AuthPage: React.FC = () => {
               />
               <span>
                 {isSupabaseConfigured
-                  ? 'Live Cloud Auth Active: Google OAuth & PostgreSQL sync are connected.'
+                  ? 'Sign-in is handled by Supabase.'
                   : 'Local Preview Mode: Set VITE_SUPABASE_URL & VITE_SUPABASE_ANON_KEY in .env to enable live Google & Email login.'}
               </span>
             </div>
