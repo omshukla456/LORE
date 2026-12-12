@@ -38,11 +38,8 @@ export const LandingPage: React.FC = () => {
 
       <header className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#9D7CFF] to-[#E8A0BF] font-display font-bold text-[#09090B]">
-            L
-          </div>
           <div>
-            <span className="font-display text-xl font-bold tracking-tight">LORE</span>
+            <span role="img" aria-label="LORE" className="lore-wordmark" />
             <span className="hidden sm:inline ml-2 text-xs text-[#A1A1AA]">
               Everything that makes you, you.
             </span>
@@ -54,7 +51,7 @@ export const LandingPage: React.FC = () => {
             to="/discover"
             className="rounded-full border border-[#27272F] bg-[#111116] px-4 py-2 text-xs sm:text-sm font-medium text-[#F5F5F7] hover:border-[#9D7CFF]/60"
           >
-            Discover ({state.media.length})
+            Discover
           </Link>
           <Link
             to={authUser ? '/library' : '/auth'}
@@ -80,7 +77,7 @@ export const LandingPage: React.FC = () => {
             </h1>
 
             <p className="text-base sm:text-lg text-[#A1A1AA] leading-relaxed">
-              Collect anime, movies, albums, games, books, and sports in a clean visual pinboard—then customize your own shareable profile.
+              Put the film you quote, the record you keep replaying and the game you grew up with on one board. Share your Lore with a single link.
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -91,11 +88,11 @@ export const LandingPage: React.FC = () => {
                 Explore Pinboard <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/auth"
+                to="/board"
                 className="inline-flex items-center gap-2 rounded-full border border-[#27272F] bg-[#111116] px-6 py-3.5 text-sm font-medium text-[#F5F5F7] hover:border-[#9D7CFF]/60"
               >
                 <Compass className="h-4 w-4 text-[#E8A0BF]" />
-                Sign In with Google
+                Design my Lore
               </Link>
             </div>
           </div>

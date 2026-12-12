@@ -7,6 +7,7 @@ import { AddToLibraryModal } from './components/modals/AddToLibraryModal';
 import { QuickCollectionModal } from './components/modals/QuickCollectionModal';
 import { ToastContainer } from './components/common/ToastContainer';
 
+const Board = lazy(() => import("./pages/Board"));
 const LandingPage = lazy(() => import('./pages/LandingPage').then((m) => ({ default: m.LandingPage })));
 const AuthPage = lazy(() => import('./pages/AuthPage').then((m) => ({ default: m.AuthPage })));
 const DiscoverPage = lazy(() => import('./pages/DiscoverPage').then((m) => ({ default: m.DiscoverPage })));
@@ -36,6 +37,8 @@ export function App() {
       <BrowserRouter>
         <Suspense fallback={<PageLoader />}>
           <Routes>
+            <Route path="/board" element={<ShellRoute><Board /></ShellRoute>} />
+            <Route path="/b" element={<Board shared />} />
             <Route path="/" element={<LandingPage />} />
             <Route path="/auth" element={<AuthPage />} />
             <Route path="/discover" element={<ShellRoute><DiscoverPage /></ShellRoute>} />
