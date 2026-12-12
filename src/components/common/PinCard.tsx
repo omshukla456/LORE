@@ -1,3 +1,4 @@
+import { PrintCover } from './PrintCover';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Heart, Plus, Star } from 'lucide-react';
@@ -53,11 +54,7 @@ export const PinCard: React.FC<PinCardProps> = ({
               className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center p-4 text-center">
-              <span className="font-display text-sm font-bold text-[#F5F5F7]/75">
-                {media.title}
-              </span>
-            </div>
+            <PrintCover title={media.title} />
           )}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 opacity-70 group-hover:opacity-95 transition-opacity" />
         </Link>

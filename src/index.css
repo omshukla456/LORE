@@ -116,3 +116,24 @@
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
 }
+
+.lore-wordmark {
+  display:inline-block;
+  width:110px;
+  height:34px;
+  vertical-align:middle;
+  background: url('/lore-logo.jpg') 50% 47% / 151% auto no-repeat;
+  mix-blend-mode:screen;
+}
+@media(max-width:480px){ .lore-wordmark {width:88px;height:27px} }
+button:enabled {cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+  :where(button,a):active {scale:.975}
+  nav a svg {transition:transform .2s ease}
+  nav a:hover svg {transform:rotate(-8deg) scale(1.12)}
+  article.group {transition:transform .25s ease}
+  article.group:hover {transform:translateY(-4px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
 import {
+  PanelsTopLeft,
   Compass,
   FolderHeart,
   Library,
@@ -21,6 +22,7 @@ import { useLore } from '../../context/LoreContext';
 
 const CORE_NAV = [
   { to: '/discover', label: 'Discover', icon: Compass },
+  { to: '/board', label: 'My Personal Lore', icon: PanelsTopLeft },
   { to: '/library', label: 'My Library', icon: Library },
   { to: '/collections', label: 'Collections', icon: FolderHeart },
   { to: '/rankings', label: 'Rankings', icon: Trophy },
@@ -45,14 +47,12 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           collapsed ? 'w-[72px]' : 'w-[236px]'
         }`}
       >
-        <div className="flex items-center justify-between h-16 px-4 border-b border-[#27272F]">
+        <div className="flex items-center justify-between h-16 px-2.5 border-b border-[#27272F]">
           <Link to="/" className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#9D7CFF] to-[#E8A0BF] text-[#09090B] font-display font-bold text-base shrink-0">
-              L
-            </div>
+            {collapsed && <img src="/mark.svg" width="20" alt="LORE" />}
             {!collapsed && (
               <div className="min-w-0">
-                <span className="font-display text-lg font-bold tracking-tight">LORE</span>
+                <span role="img" aria-label="LORE" className="lore-wordmark" />
                 <span className="block text-[10px] text-[#A1A1AA] leading-none">Universal Library</span>
               </div>
             )}
@@ -135,7 +135,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0 pb-20 md:pb-0">
         <header className="sticky top-0 z-20 h-16 border-b border-[#27272F] bg-[#09090B]/90 backdrop-blur-xl px-4 sm:px-6 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 flex-1 max-w-xl">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1 max-w-xl">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -148,11 +148,13 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex items-center justify-between gap-3 w-full rounded-full border border-[#27272F] bg-[#111116] px-4 py-2 text-left text-xs sm:text-sm text-[#A1A1AA] hover:border-[#3F3F4A] transition-colors"
+              aria-label="Search pins, creators, collections"
+              className="flex items-center justify-between gap-3 min-w-0 w-full rounded-full border border-[#27272F] bg-[#111116] px-4 py-2 text-left text-xs sm:text-sm text-[#A1A1AA] hover:border-[#3F3F4A] transition-colors"
             >
               <span className="flex items-center gap-2 truncate">
                 <Search className="h-4 w-4 text-[#9D7CFF] shrink-0" />
-                <span className="truncate">Search pins, creators, collections...</span>
+                <span className="hidden sm:inline truncate">Search pins, creators, collections...</span>
+                <span className="hidden min-[360px]:inline sm:hidden">Search</span>
               </span>
               <kbd className="hidden sm:inline-flex items-center rounded-md border border-[#27272F] bg-[#191920] px-1.5 py-0.5 text-[10px] font-mono text-[#A1A1AA]">
                 Ctrl K
@@ -164,6 +166,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             <button
               type="button"
               onClick={() => openAddModal()}
+              aria-label="Save pin"
               className="inline-flex items-center gap-1.5 rounded-full bg-[#9D7CFF] px-4 py-2 text-xs sm:text-sm font-semibold text-[#09090B] hover:bg-[#8A64FF] transition-colors"
             >
               <Plus className="h-4 w-4" />
@@ -246,7 +249,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           <div className="fixed inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)} />
           <div className="relative w-72 max-w-[85vw] bg-[#0C0C10] border-r border-[#27272F] h-full overflow-y-auto p-4 z-10">
             <div className="flex items-center justify-between pb-4 border-b border-[#27272F]">
-              <span className="font-display text-lg font-bold">LORE</span>
+              <span role="img" aria-label="LORE" className="lore-wordmark" />
               <button type="button" onClick={() => setMobileMenuOpen(false)} className="p-1.5 text-[#A1A1AA]">
                 <X className="h-5 w-5" />
               </button>
@@ -319,15 +322,15 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           <Plus className="h-5 w-5" />
         </button>
         <NavLink
-          to="/rankings"
+          to="/board"
           className={({ isActive }) =>
             `flex flex-col items-center gap-1 px-3 py-1 text-[10px] font-medium ${
               isActive ? 'text-[#9D7CFF]' : 'text-[#A1A1AA]'
             }`
           }
         >
-          <Trophy className="h-5 w-5" />
-          Rankings
+          <PanelsTopLeft className="h-5 w-5" />
+          My Lore
         </NavLink>
         <NavLink
           to="/portfolio"

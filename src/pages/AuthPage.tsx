@@ -99,10 +99,7 @@ export const AuthPage: React.FC = () => {
       <div className="relative z-10 w-full max-w-md space-y-6">
         <div className="text-center">
           <Link to="/" className="inline-flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#9D7CFF] to-[#E8A0BF] font-display font-bold text-[#09090B]">
-              L
-            </div>
-            <span className="font-display text-2xl font-bold tracking-tight">LORE</span>
+            <span role="img" aria-label="LORE" className="lore-wordmark" />
           </Link>
           <p className="mt-2 text-sm text-[#A1A1AA]">
             Sign in to sync your Universal Library & custom portfolio across devices.
