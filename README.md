@@ -18,7 +18,7 @@
 4. In **Authentication → URL Configuration**, add your production domain (e.g. `https://your-app.vercel.app/discover`) and `http://localhost:5173/discover` to **Redirect URLs**.
 
 ### 2. Configure Environment Variables
-Copy `.env.example` to `.env`:
+The ZIP includes public Supabase settings in `.env`. To use another project, override both values in `.env.local`. Keep the Google OAuth secret in Supabase.
 ```env
 VITE_SUPABASE_URL=https://your-project-ref.supabase.co
 VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
@@ -30,7 +30,7 @@ VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
 
 ## Local Development
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
