@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --lore-bg: #09090B;
+    --lore-bg-secondary: #111116;
+    --lore-surface: #191920;
+    --lore-accent: #9D7CFF;
+    --lore-accent-secondary: #E8A0BF;
+    --lore-text: #F5F5F7;
+    --lore-text-secondary: #A1A1AA;
+    --lore-border: #27272F;
+    --lore-success: #4ADE80;
+  }
+
+  * {
+    border-color: var(--lore-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #09090B;
+    color: #F5F5F7;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #09090B;
+    color: #F5F5F7;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk', 'Manrope', sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-editorial {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-mono-code {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9D7CFF;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272F;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3F3F4A;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle film grain overlay */
+.lore-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Manga halftone overlay */
+.lore-halftone {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.2px, transparent 1.2px);
+  background-size: 10px 10px;
+}
+
+/* Cosmic starfield overlay */
+.lore-stars {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,0.45), transparent),
+    radial-gradient(1px 1px at 90px 80px, rgba(157,124,255,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 160px 45px, rgba(255,255,255,0.35), transparent),
+    radial-gradient(1px 1px at 230px 110px, rgba(232,160,191,0.5), transparent);
+  background-size: 260px 150px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
